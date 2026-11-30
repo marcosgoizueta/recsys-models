@@ -25,7 +25,7 @@ Forma parte de la tesis de Ingeniería en Sistemas de Información que compara s
 ## Estructura del Proyecto
 
 ```text
-03-two-stage/
+recsys-models/
 ├── data/                       # Dataset MovieLens (descarga automática si no existe)
 ├── notebooks/
 │   └── 03_two_stage.ipynb      # Notebook original intacto de referencia
