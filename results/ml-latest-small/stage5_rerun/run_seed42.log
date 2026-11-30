@@ -1,0 +1,40 @@
+[Caché] Embeddings cargados desde C:\Users\goizu\OneDrive\Desktop\2do Cuatri\Tesis\03-two-stage\data\cache\movie_embeddings_minilm.npy (forma: (9724, 384))
+[ml-latest-small] usuarios=610 ítems=9724 ratings=100836 ventanas_balanceado=35087 dispositivo=cuda
+warning: in the working copy of '.gitignore', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CLAUDE.md', LF will be replaced by CRLF the next time Git touches it
+
+=== ml-latest-small | SEMILLA 42 ===
+  Popularity seed 42: NDCG@10=0.082052
+  FP_Two-Tower_A seed 42: NDCG@10=0.089477 | publicado 0.089477 | diff +0.00e+00
+Epoch 1/8 - Ranker BCE: 0.4642
+Epoch 2/8 - Ranker BCE: 0.4163
+Epoch 3/8 - Ranker BCE: 0.3557
+Epoch 4/8 - Ranker BCE: 0.2773
+Epoch 5/8 - Ranker BCE: 0.2195
+Epoch 6/8 - Ranker BCE: 0.1848
+Epoch 7/8 - Ranker BCE: 0.1625
+Epoch 8/8 - Ranker BCE: 0.1479
+  FP_Two-Stage seed 42: NDCG@10=0.094571 | publicado 0.094571 | diff +0.00e+00
+  FP_Two-Tower_B seed 42: NDCG@10=0.102274 | publicado 0.102274 | diff +0.00e+00
+  FP_Two-Tower_C2 seed 42: NDCG@10=0.100103 | publicado 0.100103 | diff +0.00e+00
+  FP_Two-Tower_D2 seed 42: NDCG@10=0.102016 | publicado 0.102016 | diff +0.00e+00
+  ES_Two-Tower_A seed 42: NDCG@10=0.079475 | publicado 0.079475 | diff +0.00e+00
+Epoch 1/8 - Ranker BCE: 0.4297
+Epoch 2/8 - Ranker BCE: 0.3587
+Epoch 3/8 - Ranker BCE: 0.3131
+Epoch 4/8 - Ranker BCE: 0.2518
+Epoch 5/8 - Ranker BCE: 0.2004
+Epoch 6/8 - Ranker BCE: 0.1695
+Epoch 7/8 - Ranker BCE: 0.1470
+Epoch 8/8 - Ranker BCE: 0.1318
+  ES_Two-Stage seed 42: NDCG@10=0.100550 | publicado 0.100550 | diff +0.00e+00
+  ES_Two-Tower_B seed 42: NDCG@10=0.095167 | publicado 0.095167 | diff +0.00e+00
+  ES_Two-Tower_C2 seed 42: NDCG@10=0.106706 | publicado 0.106706 | diff +0.00e+00
+  ES_Two-Tower_D2 seed 42: NDCG@10=0.102645 | publicado 0.102645 | diff +0.00e+00
+  G1 seed 42: NDCG@10=0.065844 | publicado 0.065844 | diff +0.00e+00
+  G2 seed 42: NDCG@10=0.039890 | publicado 0.039890 | diff +0.00e+00
+  G3_beam seed 42: NDCG@10=0.083160 | publicado 0.083160 | diff +0.00e+00
+  G3_exact seed 42: NDCG@10=0.084204 | publicado 0.084204 | diff +0.00e+00
+Semilla 42 completa en 25.7 min
+
+[REGRESIÓN] PASS: 14/14 con diferencia 0

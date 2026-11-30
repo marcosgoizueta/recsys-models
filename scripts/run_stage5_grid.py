@@ -71,6 +71,12 @@ def collate_fn(batch, pad_token_id=0):
     return input_ids, attention_mask, labels
 
 
+# Total de ventanas de la política "balanceado". 35.087 = total del tope de 100 ventanas por usuario
+# sobre train_core de ml-latest-small (semilla 42). Otros datasets lo sobrescriben con
+# scripts/run_stage5_dataset.py usando la misma definición.
+BALANCED_TARGET_TOTAL = 35087
+
+
 def get_windows_for_policy(
     user_sequences: Dict[int, List[int]],
     policy: str,
@@ -89,7 +95,9 @@ def get_windows_for_policy(
     elif policy == "balanceado":
         # Total exacto a igualar: 35.087 ventanas
         # 610 usuarios: 610 * 57 = 34.770. Los primeros 317 usuarios aportan 58 ventanas, los 293 restantes aportan 57.
-        target_total = 35087
+        # (Agregado 30/11/2026) Se lee de la variable de módulo para que otros datasets fijen su propio
+        # total con la misma definición; el valor por defecto mantiene el comportamiento de ml-latest-small.
+        target_total = BALANCED_TARGET_TOTAL
         n_users = len(user_sequences)
         k_base = target_total // n_users # 57
         remainder = target_total % n_users # 317

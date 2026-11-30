@@ -1,0 +1,10 @@
+{
+  "dataset": "ml-latest-small",
+  "n_users": 610,
+  "n_items": 9724,
+  "n_ratings": 100836,
+  "balanced_target_total": 35087,
+  "embeddings_sha256_16": "6293218355bfe147",
+  "embeddings_model": "all-MiniLM-L6-v2",
+  "embeddings_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+}

@@ -1,0 +1,33 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(git push:*)",
+      "Bash(git tag:*)",
+      "PowerShell(git push:*)",
+      "PowerShell(git tag:*)",
+      "Edit(/src/recsys/stage4/**)",
+      "Write(/src/recsys/stage4/**)",
+      "Edit(/src/recsys/data.py)",
+      "Edit(/src/recsys/retrieval.py)",
+      "Edit(/src/recsys/ranker.py)",
+      "Edit(/src/recsys/evaluation.py)",
+      "Edit(/src/recsys/config.py)",
+      "Edit(/scripts/run_stage3.py)",
+      "Edit(/scripts/run_stage4.py)",
+      "Edit(/scripts/run_stage4_d2.py)",
+      "Edit(/scripts/run_multi_seed.py)",
+      "Edit(/results/gpu/**)",
+      "Write(/results/gpu/**)",
+      "Edit(/results/stage5/**)",
+      "Write(/results/stage5/**)",
+      "Edit(/reference/**)",
+      "Write(/reference/**)"
+    ],
+    "ask": [
+      "Bash(git commit:*)",
+      "PowerShell(git commit:*)",
+      "Bash(git merge:*)",
+      "PowerShell(git merge:*)"
+    ]
+  }
+}

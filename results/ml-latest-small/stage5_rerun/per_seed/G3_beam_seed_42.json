@@ -1,0 +1,31 @@
+{
+  "ndcg@10": 0.08315998884797181,
+  "recall@10": 0.060454266338555614,
+  "recall@50": 0.17889291490917897,
+  "cold_recall@50": 0.0,
+  "cov@10": 0.020259152612093788,
+  "tail@10": 0.0,
+  "n_eval_users": 592,
+  "max_len": 20,
+  "lr": 0.0005,
+  "dropout": 0.2,
+  "epochs": 16,
+  "policy": "balanceado",
+  "train_time_s": 189.75453809997998,
+  "beam": 50,
+  "latency_ms": 117.90180996625143,
+  "seed": 42,
+  "model": "G3_beam",
+  "meta": {
+    "dataset": "ml-latest-small",
+    "git_commit": "db468da+dirty",
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "torch": "2.6.0+cu124",
+    "numpy": "1.23.5",
+    "transformers": "4.57.6",
+    "python": "3.11.9",
+    "quick": false,
+    "balanced_target_total": 35087
+  }
+}

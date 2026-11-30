@@ -1,0 +1,108 @@
+{
+  "ndcg@10": 0.09516667699627443,
+  "recall@10": 0.05911728977396147,
+  "recall@50": 0.2001552772618622,
+  "cold_recall@50": 0.0003424797998441409,
+  "cov@10": 0.057589469354175235,
+  "tail@10": 0.019425675675675675,
+  "n_eval_users": 592,
+  "E_star": 10,
+  "best_val_loss": 0.34581464377927107,
+  "train_time_s": 33.446094000013545,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.44040043919705235,
+      "val_loss": 0.4194242601183579
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.34696099280720955,
+      "val_loss": 0.382833189143981
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.3055665414349973,
+      "val_loss": null
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.2808741187583959,
+      "val_loss": 0.38843300649577706
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.2677365461763991,
+      "val_loss": null
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.2567379585024825,
+      "val_loss": 0.35448504062725505
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.24718005348846445,
+      "val_loss": null
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.2400276335195798,
+      "val_loss": 0.3583697303200152
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.23477017009321302,
+      "val_loss": null
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.2297385847371372,
+      "val_loss": 0.34581464377927107
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.22754303618791147,
+      "val_loss": null
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.2220314221520139,
+      "val_loss": 0.3589143034438012
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.21894293801999626,
+      "val_loss": null
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.2164838756162735,
+      "val_loss": 0.35573410508138553
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.21285572580994014,
+      "val_loss": null
+    },
+    {
+      "epoch": 16,
+      "train_loss": 0.2114345341143022,
+      "val_loss": 0.36416612201533327
+    }
+  ],
+  "seed": 42,
+  "model": "ES_Two-Tower_B",
+  "meta": {
+    "dataset": "ml-latest-small",
+    "git_commit": "db468da+dirty",
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "torch": "2.6.0+cu124",
+    "numpy": "1.23.5",
+    "transformers": "4.57.6",
+    "python": "3.11.9",
+    "quick": false,
+    "balanced_target_total": 35087
+  }
+}

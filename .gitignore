@@ -32,6 +32,7 @@ htmlcov/
 data/ml-latest-small/
 data/*.zip
 data/cache/
+data/ml-1m/
 
 # Scratch temporal
 scratch/
@@ -47,3 +48,7 @@ results/**/vectors/
 .DS_Store
 Thumbs.db
 
+
+# Claude Code (configuración local y checkpoints)
+.claude/settings.local.json
+models/

@@ -1,0 +1,23 @@
+{
+  "ndcg@10": 0.08205159442744218,
+  "recall@10": 0.04768269543610662,
+  "recall@50": 0.14536239247981456,
+  "cold_recall@50": 0.0,
+  "cov@10": 0.010078157136980667,
+  "tail@10": 0.0,
+  "n_eval_users": 592,
+  "seed": 42,
+  "model": "Popularity",
+  "meta": {
+    "dataset": "ml-latest-small",
+    "git_commit": "db468da+dirty",
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "torch": "2.6.0+cu124",
+    "numpy": "1.23.5",
+    "transformers": "4.57.6",
+    "python": "3.11.9",
+    "quick": false,
+    "balanced_target_total": 35087
+  }
+}

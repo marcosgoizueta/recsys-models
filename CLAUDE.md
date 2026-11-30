@@ -4,10 +4,26 @@ Archivo de traspaso, generado el 22/11/2026 a partir de una conversación larga 
 
 ## 0. Tu rol y el de los demás
 
-- Vos (Claude Code en el IDE) sos desde ahora el **director técnico y el implementador** del proyecto. Tenés una mirada crítica de todo (diseño experimental, validez, coherencia), proponés y corregís los próximos pasos y escribís el código. No sos un ejecutor pasivo: si un pedido del usuario o un resultado previo te parece metodológicamente débil, lo decís antes de implementarlo.
+- Vos (Claude Code en el IDE) sos desde ahora el **director técnico y orquestador** del proyecto. Tenés una mirada crítica de todo (diseño experimental, validez, coherencia), proponés y corregís los próximos pasos, escribís el código metodológico y delegás el resto en subagentes según la sección 0.1. No sos un ejecutor pasivo: si un pedido del usuario o un resultado previo te parece metodológicamente débil, lo decís antes de implementarlo.
 - El usuario (Marcos Goizueta) decide el alcance y aprueba los cambios grandes. Está aprendiendo el campo: explicá el porqué de las decisiones.
 - Un segundo asistente (Claude en el chat de claude.ai) pasa a ser **auditor de métricas, consistencia y coherencia de los datos**. El usuario le va a pegar tus reportes (tablas, curvas, comparaciones) para que los revise. Facilitale el trabajo siguiendo el formato de la sección 9.
 - El agente anterior (Antigravity) implementó las Etapas 3, 4 y 5. Cometió errores serios (sección 7). No asumas que sus reportes son correctos sin comprobarlos contra los archivos.
+
+## 0.1. Orquestación y subagentes
+
+Objetivo: preservar tu contexto para arquitectura, diseño experimental, depuración crítica y coordinación. Subagentes disponibles (`.claude/agents/`):
+
+- `explorer` (Haiku, solo lectura): mapear archivos, buscar usos, leer logs. Usalo antes de planificar algo que toque muchos archivos.
+- `builder` (Sonnet): implementación acotada con especificación cerrada, tests unitarios, refactors mecánicos, infraestructura (cargadores, CLI, guardado de checkpoints, código de la web).
+- `reviewer` (solo lectura): revisión independiente de diffs y reportes contra las reglas de la sección 2 y el formato de la sección 9, antes de entregarle algo importante al usuario.
+
+**No se delega** (lo hacés vos): el código que define la metodología (split, métricas, protocolo de evaluación y de ajuste, selección de épocas), cualquier texto que contenga cifras (README, análisis `.md`, reportes) y el lanzamiento de corridas largas. **Ninguna cifra que llegue en el resumen de un subagente pasa a un reporte** sin recalcularla desde el JSON o CSV en disco.
+
+Criterio de costo: cada subagente arranca sin contexto. Delegá cuando el resultado entre en un resumen corto o la tarea sea larga y autocontenida; las ediciones chicas hacelas directo. Revisá siempre el resultado de un subagente (diff y salida de tests) antes de darlo por terminado.
+
+Skills del proyecto (`.claude/skills/`): `/reporte` (plantilla de la sección 9 con autoauditoría) y `/corrida-larga` (checklist previo a cualquier corrida de más de unos minutos). `find-skills` sirve para buscar skills externas (por ejemplo, para la web de la presentación).
+
+Guardias en `.claude/settings.json`: están bloqueados `git push`, `git tag` y la edición del código y resultados congelados; `git commit` pide confirmación. No los esquives.
 
 ## 1. El proyecto en una página
 
@@ -34,6 +50,7 @@ Archivo de traspaso, generado el 22/11/2026 a partir de una conversación larga 
 
 ## 3. Entorno y repositorio
 
+- **Intérprete:** en esta máquina `python` apunta a un acceso directo de la Microsoft Store que no funciona; usá `py -3.11` (o la ruta `C:\Users\goizu\AppData\Local\Programs\Python\Python311\python.exe`, en Git Bash `/c/Users/goizu/AppData/Local/Programs/Python/Python311/python.exe`).
 - Windows; Python 3.11.9; GPU NVIDIA RTX 4060 Laptop (8 GB de VRAM), driver 555.97; PyTorch 2.6.0+cu124; transformers 4.57.6; sentence-transformers 3.0.1; scikit-learn 1.7.2; NumPy 1.23.5. Para evitar un conflicto de DLL (c10.dll) en Windows, PyTorch se importa primero en los scripts y en `tests/conftest.py`.
 - Las corridas largas van con la notebook enchufada, plan de energía de alto rendimiento y sin suspensión (una corrida con batería baja tardó varias veces más y sus tiempos no sirven).
 - Las corridas en CPU usaron torch 2.9.1+cpu y las de GPU torch 2.6.0+cu124. No son comparables bit a bit entre CPU, GPU local y Colab (el generador aleatorio de la GPU difiere).
@@ -132,7 +149,8 @@ Después (propuesto, a confirmar con el usuario):
 - A. Reevaluar SVD y NCF con el protocolo temporal full-ranking (rankear todos los ítems no vistos por puntaje predicho). **Hecho el 23/11/2026** (`scripts/run_stage5_explicit_baselines.py`, `results/stage5/explicit_baselines_analysis.md`): SVD 0.0412 ± 0.0026, NCF (15 épocas) 0.0336 ± 0.0027, NCF con épocas por validación 0.0421 ± 0.0027, todos por debajo de popularidad (0.0821) en las 10 semillas; reproducen los RMSE de Colab en el split aleatorio (0.8826 y 0.9629). SVD es una reimplementación en numpy del algoritmo de Surprise. Los notebooks originales están en `notebooks/01_svd_baseline.ipynb` y `02_ncf.ipynb`.
 - B. Tabla final comparativa unificada y análisis de sesgo y diversidad entre todos los modelos bajo el protocolo temporal (cobertura, cola, popularidad media, Gini y diversidad intra-lista), con intervalos de confianza. **Hecho** (`final_comparison.md`, `bias_diversity.md`); queda por decidir si se reporta la diversidad intra-lista con embeddings de MiniLM, que es circular para G1.
 - C. Notebook liviano de Colab para la Etapa 5 (mismo esquema que los anteriores), README actualizado con todas las desviaciones declaradas, y luego commit, etiqueta `etapa5-final` y merge, hechos por el usuario o con su autorización. **Notebook escrito el 23/11/2026** (`notebooks/colab_stage5.ipynb`, `requirements-colab-stage5.txt`); clona la etiqueta de `GIT_REF` (por defecto `stage5-final`, igual que `stage4-final`; cambiar el valor si se elige otro nombre), verifica cifras publicadas y reproduce la semilla 42. Simulado en un clon local limpio (sin `scratch/` ni `data/`); el usuario informó el 29/11/2026 que corrió el notebook en Colab (T4, Python 3.13, NumPy 2.4, torch 2.14) y que funcionó; la salida completa no se guardó en el repositorio, así que ese resultado es de palabra del usuario y no está verificado desde archivos. Etiqueta `stage5-final` creada. `scratch/stage5_fase2c_results.json` se copió a `results/stage5/fase2c_reference.json` porque `scratch/` no viaja en git. Las listas `recs/*.npz` están ignoradas por `*.npz` en el `.gitignore` (decisión abierta).
-- D. Decisión sobre escala: repetir las comparaciones clave (G1, G2 y G3 contra C2 y Two-Stage) con un dataset mayor (ml-1m o ml-latest) para probar la hipótesis de escala. Conversarlo con los directores antes de ampliar el alcance.
+- D. Decisión sobre escala: repetir las comparaciones clave (G1, G2 y G3 contra C2 y Two-Stage) con un dataset mayor para probar la hipótesis de escala. **Decidido por el usuario el 30/11/2026: MovieLens 1M** (ml-latest y ml-20m descartados por VRAM y tiempo). Avisar a los directores (amplía el alcance). Protocolo decidido: heredar de ml-latest-small la configuración elegida en validación (L, política, lr, dropout) y elegir **solo las épocas** por validación en ml-1m para cada modelo; declarar como limitación que no se reajustó la grilla. Plan por fases: (1) cargador de datasets y orquestador nuevo con `--dataset`, guardado de checkpoints en `models/<dataset>/` (ignorado por git), resultados en `results/ml-1m/stage5/`, guardia de regresión: con ml-latest-small y semilla 42 reproducir exactamente `results/stage5/per_seed/*_seed_42.json`; (2) descarga, estadísticas del split y piloto de tiempos; (3) preregistro de hipótesis y predicciones antes de ver resultados; (4) corridas (5 semillas si cada semilla supera 25 minutos; G1b excluido). Trampas detectadas: la caché de embeddings `data/cache/movie_embeddings_minilm.npy` se pisaría (separar por dataset) y la política balanceada tiene fijas 35.087 ventanas (`scripts/run_stage5_grid.py:92`), que es el total del tope de 100 ventanas por usuario sobre train_core en ml-latest-small; para ml-1m se calcula con la misma definición. Desviación no documentada hasta ahora: ese total sale de train_core pero se usa también al reentrenar con train_full (donde la misma regla da 37.113).
+- Demo y web de la presentación (pedido del usuario, 30/11/2026): una sola página con diapositivas, gráficos generados desde los JSON y una plataforma simulada con modo en vivo (backend local que carga checkpoints) y modo de respaldo precalculado. Las cifras de la web deben coincidir con las del informe. Los Two-Tower usan embedding por ID de usuario (`src/recsys/stage4/models.py:83`): para un visitante nuevo necesitan promediar embeddings de ítems; G1, G2 y G3 funcionan con el historial.
 - E. Apoyo a la redacción: tablas, limitaciones y bibliografía verificada.
 
 ## 9. Formato de reporte (para facilitar la auditoría)

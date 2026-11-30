@@ -1,0 +1,25 @@
+{
+  "ndcg@10": 0.10227437163957426,
+  "recall@10": 0.06837776779492973,
+  "recall@50": 0.20732721135340543,
+  "cold_recall@50": 0.0036544850498338873,
+  "cov@10": 0.08113944878650761,
+  "tail@10": 0.021114864864864864,
+  "n_eval_users": 592,
+  "epochs": 30,
+  "train_time_s": 39.57442670012824,
+  "seed": 42,
+  "model": "FP_Two-Tower_B",
+  "meta": {
+    "dataset": "ml-latest-small",
+    "git_commit": "db468da+dirty",
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "torch": "2.6.0+cu124",
+    "numpy": "1.23.5",
+    "transformers": "4.57.6",
+    "python": "3.11.9",
+    "quick": false,
+    "balanced_target_total": 35087
+  }
+}
