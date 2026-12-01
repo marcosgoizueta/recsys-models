@@ -1,0 +1,21 @@
+{
+  "seed": 44,
+  "train_time_s": 1026.7203318001702,
+  "cfg": {
+    "max_len": 20,
+    "lr": 0.0005,
+    "dropout": 0.2,
+    "epochs": 6
+  },
+  "shuffle_rng": "RandomState(44+1000) por usuario",
+  "shuf_beam": 0.08623678781281782,
+  "shuf_exact": 0.08639668409900542,
+  "pub_beam": 0.08727339599736084,
+  "pub_exact": 0.08861028575670328,
+  "pop": 0.09166073320332563,
+  "meta": {
+    "torch": "2.6.0+cu124",
+    "device": "cuda",
+    "script_sha256_16": "99c51e38ff09c867"
+  }
+}
