@@ -6,7 +6,7 @@ reproduce los NDCG de results/stage5/ con diferencia 0) y agrega:
   * --dataset: carga con recsys.datasets (caché de embeddings separada por dataset);
   * selección de épocas de los generativos por pérdida de validación (--select-epochs), con el mismo
     procedimiento de la Fase 2c (train_core, eval. cada 2 épocas, paciencia 3, mejora mínima 0,005,
-    semilla 42); G2 hereda las épocas de G1, como en ml-latest-small;
+    semilla 42); G2 corre su propia parada con la config de G1, como en la Fase 2c;
   * guardado de checkpoints en models/<dataset>/seed_<s>/ (ignorado por git) para la demo;
   * JSON por modelo y semilla con métricas y metadatos, listas top-50 y líneas base (popularidad, azar).
 
@@ -225,7 +225,7 @@ def save_ckpt(path: Path, **payload):
 
 # ----------------------------------------------------------------------------- fases
 def select_epochs(args, device, ratings, movies, emb, out_dir: Path):
-    """E* de G1 y G3 por pérdida de validación (procedimiento de la Fase 2c). G2 hereda el de G1."""
+    """E* de G1, G2 y G3 por pérdida de validación (procedimiento de la Fase 2c), cada uno con su propia parada."""
     seed = args.seeds[0]
     b = create_temporal_split(ratings, movies, seed=seed)
     hist = core_histories(b)

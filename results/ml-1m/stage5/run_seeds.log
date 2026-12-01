@@ -1,0 +1,172 @@
+[Caché] Embeddings cargados desde C:\Users\goizu\OneDrive\Desktop\2do Cuatri\Tesis\03-two-stage\data\cache\ml-1m\movie_embeddings_minilm.npy (forma: (3706, 384))
+[ml-1m] usuarios=6040 ítems=3706 ratings=1000209 ventanas_balanceado=386775 dispositivo=cuda
+
+=== ml-1m | SEMILLA 42 ===
+  Popularity seed 42: NDCG@10=0.091661
+  FP_Two-Tower_A seed 42: NDCG@10=0.117462
+Epoch 1/8 - Ranker BCE: 0.4366
+Epoch 2/8 - Ranker BCE: 0.4106
+Epoch 3/8 - Ranker BCE: 0.3857
+Epoch 4/8 - Ranker BCE: 0.3682
+Epoch 5/8 - Ranker BCE: 0.3581
+Epoch 6/8 - Ranker BCE: 0.3516
+Epoch 7/8 - Ranker BCE: 0.3472
+Epoch 8/8 - Ranker BCE: 0.3440
+  FP_Two-Stage seed 42: NDCG@10=0.103227
+  FP_Two-Tower_B seed 42: NDCG@10=0.106482
+  FP_Two-Tower_C2 seed 42: NDCG@10=0.113176
+  FP_Two-Tower_D2 seed 42: NDCG@10=0.114241
+  ES_Two-Tower_A seed 42: NDCG@10=0.116706
+Epoch 1/8 - Ranker BCE: 0.4309
+Epoch 2/8 - Ranker BCE: 0.3962
+Epoch 3/8 - Ranker BCE: 0.3653
+Epoch 4/8 - Ranker BCE: 0.3463
+Epoch 5/8 - Ranker BCE: 0.3361
+Epoch 6/8 - Ranker BCE: 0.3299
+Epoch 7/8 - Ranker BCE: 0.3263
+Epoch 8/8 - Ranker BCE: 0.3233
+  ES_Two-Stage seed 42: NDCG@10=0.110072
+  ES_Two-Tower_B seed 42: NDCG@10=0.107554
+  ES_Two-Tower_C2 seed 42: NDCG@10=0.101470
+  ES_Two-Tower_D2 seed 42: NDCG@10=0.108697
+  G1 seed 42: NDCG@10=0.053304
+  G2 seed 42: NDCG@10=0.039474
+  G3_beam seed 42: NDCG@10=0.090633
+  G3_exact seed 42: NDCG@10=0.091068
+Semilla 42 completa en 134.3 min
+
+=== ml-1m | SEMILLA 43 ===
+  Popularity seed 43: NDCG@10=0.091661
+  FP_Two-Tower_A seed 43: NDCG@10=0.120293
+Epoch 1/8 - Ranker BCE: 0.4361
+Epoch 2/8 - Ranker BCE: 0.4103
+Epoch 3/8 - Ranker BCE: 0.3838
+Epoch 4/8 - Ranker BCE: 0.3668
+Epoch 5/8 - Ranker BCE: 0.3574
+Epoch 6/8 - Ranker BCE: 0.3517
+Epoch 7/8 - Ranker BCE: 0.3475
+Epoch 8/8 - Ranker BCE: 0.3445
+  FP_Two-Stage seed 43: NDCG@10=0.100797
+  FP_Two-Tower_B seed 43: NDCG@10=0.109823
+  FP_Two-Tower_C2 seed 43: NDCG@10=0.112470
+  FP_Two-Tower_D2 seed 43: NDCG@10=0.114491
+  ES_Two-Tower_A seed 43: NDCG@10=0.117758
+Epoch 1/8 - Ranker BCE: 0.4309
+Epoch 2/8 - Ranker BCE: 0.3981
+Epoch 3/8 - Ranker BCE: 0.3689
+Epoch 4/8 - Ranker BCE: 0.3497
+Epoch 5/8 - Ranker BCE: 0.3389
+Epoch 6/8 - Ranker BCE: 0.3324
+Epoch 7/8 - Ranker BCE: 0.3278
+Epoch 8/8 - Ranker BCE: 0.3248
+  ES_Two-Stage seed 43: NDCG@10=0.108653
+  ES_Two-Tower_B seed 43: NDCG@10=0.105314
+  ES_Two-Tower_C2 seed 43: NDCG@10=0.104409
+  ES_Two-Tower_D2 seed 43: NDCG@10=0.107446
+  G1 seed 43: NDCG@10=0.050604
+  G2 seed 43: NDCG@10=0.028752
+  G3_beam seed 43: NDCG@10=0.086872
+  G3_exact seed 43: NDCG@10=0.087301
+Semilla 43 completa en 128.1 min
+
+=== ml-1m | SEMILLA 44 ===
+  Popularity seed 44: NDCG@10=0.091661
+  FP_Two-Tower_A seed 44: NDCG@10=0.118696
+Epoch 1/8 - Ranker BCE: 0.4357
+Epoch 2/8 - Ranker BCE: 0.4116
+Epoch 3/8 - Ranker BCE: 0.3867
+Epoch 4/8 - Ranker BCE: 0.3692
+Epoch 5/8 - Ranker BCE: 0.3583
+Epoch 6/8 - Ranker BCE: 0.3519
+Epoch 7/8 - Ranker BCE: 0.3471
+Epoch 8/8 - Ranker BCE: 0.3439
+  FP_Two-Stage seed 44: NDCG@10=0.103557
+  FP_Two-Tower_B seed 44: NDCG@10=0.107926
+  FP_Two-Tower_C2 seed 44: NDCG@10=0.112518
+  FP_Two-Tower_D2 seed 44: NDCG@10=0.116680
+  ES_Two-Tower_A seed 44: NDCG@10=0.117970
+Epoch 1/8 - Ranker BCE: 0.4306
+Epoch 2/8 - Ranker BCE: 0.3975
+Epoch 3/8 - Ranker BCE: 0.3657
+Epoch 4/8 - Ranker BCE: 0.3470
+Epoch 5/8 - Ranker BCE: 0.3365
+Epoch 6/8 - Ranker BCE: 0.3311
+Epoch 7/8 - Ranker BCE: 0.3270
+Epoch 8/8 - Ranker BCE: 0.3242
+  ES_Two-Stage seed 44: NDCG@10=0.108071
+  ES_Two-Tower_B seed 44: NDCG@10=0.101612
+  ES_Two-Tower_C2 seed 44: NDCG@10=0.108058
+  ES_Two-Tower_D2 seed 44: NDCG@10=0.109269
+  G1 seed 44: NDCG@10=0.058355
+  G2 seed 44: NDCG@10=0.048610
+  G3_beam seed 44: NDCG@10=0.087273
+  G3_exact seed 44: NDCG@10=0.088610
+Semilla 44 completa en 126.6 min
+
+=== ml-1m | SEMILLA 45 ===
+  Popularity seed 45: NDCG@10=0.091661
+  FP_Two-Tower_A seed 45: NDCG@10=0.121327
+Epoch 1/8 - Ranker BCE: 0.4361
+Epoch 2/8 - Ranker BCE: 0.4119
+Epoch 3/8 - Ranker BCE: 0.3873
+Epoch 4/8 - Ranker BCE: 0.3691
+Epoch 5/8 - Ranker BCE: 0.3584
+Epoch 6/8 - Ranker BCE: 0.3515
+Epoch 7/8 - Ranker BCE: 0.3472
+Epoch 8/8 - Ranker BCE: 0.3438
+  FP_Two-Stage seed 45: NDCG@10=0.103526
+  FP_Two-Tower_B seed 45: NDCG@10=0.107135
+  FP_Two-Tower_C2 seed 45: NDCG@10=0.112856
+  FP_Two-Tower_D2 seed 45: NDCG@10=0.115264
+  ES_Two-Tower_A seed 45: NDCG@10=0.116484
+Epoch 1/8 - Ranker BCE: 0.4315
+Epoch 2/8 - Ranker BCE: 0.4006
+Epoch 3/8 - Ranker BCE: 0.3721
+Epoch 4/8 - Ranker BCE: 0.3518
+Epoch 5/8 - Ranker BCE: 0.3395
+Epoch 6/8 - Ranker BCE: 0.3323
+Epoch 7/8 - Ranker BCE: 0.3277
+Epoch 8/8 - Ranker BCE: 0.3246
+  ES_Two-Stage seed 45: NDCG@10=0.108669
+  ES_Two-Tower_B seed 45: NDCG@10=0.103727
+  ES_Two-Tower_C2 seed 45: NDCG@10=0.111425
+  ES_Two-Tower_D2 seed 45: NDCG@10=0.109354
+  G1 seed 45: NDCG@10=0.052162
+  G2 seed 45: NDCG@10=0.063391
+  G3_beam seed 45: NDCG@10=0.089535
+  G3_exact seed 45: NDCG@10=0.090517
+Semilla 45 completa en 126.3 min
+
+=== ml-1m | SEMILLA 46 ===
+  Popularity seed 46: NDCG@10=0.091661
+  FP_Two-Tower_A seed 46: NDCG@10=0.119129
+Epoch 1/8 - Ranker BCE: 0.4358
+Epoch 2/8 - Ranker BCE: 0.4115
+Epoch 3/8 - Ranker BCE: 0.3868
+Epoch 4/8 - Ranker BCE: 0.3697
+Epoch 5/8 - Ranker BCE: 0.3598
+Epoch 6/8 - Ranker BCE: 0.3536
+Epoch 7/8 - Ranker BCE: 0.3491
+Epoch 8/8 - Ranker BCE: 0.3462
+  FP_Two-Stage seed 46: NDCG@10=0.101908
+  FP_Two-Tower_B seed 46: NDCG@10=0.108575
+  FP_Two-Tower_C2 seed 46: NDCG@10=0.114618
+  FP_Two-Tower_D2 seed 46: NDCG@10=0.113239
+  ES_Two-Tower_A seed 46: NDCG@10=0.118856
+Epoch 1/8 - Ranker BCE: 0.4301
+Epoch 2/8 - Ranker BCE: 0.3953
+Epoch 3/8 - Ranker BCE: 0.3653
+Epoch 4/8 - Ranker BCE: 0.3466
+Epoch 5/8 - Ranker BCE: 0.3370
+Epoch 6/8 - Ranker BCE: 0.3312
+Epoch 7/8 - Ranker BCE: 0.3266
+Epoch 8/8 - Ranker BCE: 0.3244
+  ES_Two-Stage seed 46: NDCG@10=0.107738
+  ES_Two-Tower_B seed 46: NDCG@10=0.107781
+  ES_Two-Tower_C2 seed 46: NDCG@10=0.110485
+  ES_Two-Tower_D2 seed 46: NDCG@10=0.109330
+  G1 seed 46: NDCG@10=0.055653
+  G2 seed 46: NDCG@10=0.043887
+  G3_beam seed 46: NDCG@10=0.084854
+  G3_exact seed 46: NDCG@10=0.085962
+Semilla 46 completa en 124.8 min

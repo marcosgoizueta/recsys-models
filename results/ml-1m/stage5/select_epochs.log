@@ -1,0 +1,35 @@
+[Caché] Embeddings cargados desde C:\Users\goizu\OneDrive\Desktop\2do Cuatri\Tesis\03-two-stage\data\cache\ml-1m\movie_embeddings_minilm.npy (forma: (3706, 384))
+[ml-1m] usuarios=6040 ítems=3706 ratings=1000209 ventanas_balanceado=386775 dispositivo=cuda
+
+--- Iniciando ajuste: G1 [ml-1m_seed42] (lr=0.001, dropout=0.1, L=100, policy=balanceado) ---
+  [G1_ml-1m_seed42] Ep 01 | Train Loss: 2.2832 | Val Loss: 2.0992 -> * Mejor val_loss: 2.0992 (mejora inf >= 0.005)
+  [G1_ml-1m_seed42] Ep 02 | Train Loss: 1.9649 | Val Loss: 2.0367 -> * Mejor val_loss: 2.0367 (mejora 0.0626 >= 0.005)
+  [G1_ml-1m_seed42] Ep 04 | Train Loss: 1.8999 | Val Loss: 2.0168 -> * Mejor val_loss: 2.0168 (mejora 0.0199 >= 0.005)
+  [G1_ml-1m_seed42] Ep 06 | Train Loss: 1.8642 | Val Loss: 2.0107 -> * Mejor val_loss: 2.0107 (mejora 0.0060 >= 0.005)
+  [G1_ml-1m_seed42] Ep 08 | Train Loss: 1.8437 | Val Loss: 2.0003 -> * Mejor val_loss: 2.0003 (mejora 0.0104 >= 0.005)
+  [G1_ml-1m_seed42] Ep 10 | Train Loss: 1.8393 | Val Loss: 2.0221 -> sin mejora sustancial (-0.0218 < 0.005) [paciencia 1/3]
+  [G1_ml-1m_seed42] Ep 12 | Train Loss: 1.8288 | Val Loss: 2.0339 -> sin mejora sustancial (-0.0336 < 0.005) [paciencia 2/3]
+  [G1_ml-1m_seed42] Ep 14 | Train Loss: 1.8295 | Val Loss: 2.0839 -> sin mejora sustancial (-0.0836 < 0.005) [paciencia 3/3]
+  Parada temprana activada en época 14. E* seleccionado = 8 (val_loss = 2.0003).
+[select] G1: E*=8 val_loss=2.0003 (72.0 min)
+
+--- Iniciando ajuste: G3 [ml-1m_seed42] (lr=0.0005, dropout=0.2, L=20, policy=balanceado) ---
+  [G3_ml-1m_seed42] Ep 01 | Train Loss: 7.4825 | Val Loss: 7.7605 -> * Mejor val_loss: 7.7605 (mejora inf >= 0.005)
+  [G3_ml-1m_seed42] Ep 02 | Train Loss: 7.2078 | Val Loss: 7.6707 -> * Mejor val_loss: 7.6707 (mejora 0.0898 >= 0.005)
+  [G3_ml-1m_seed42] Ep 04 | Train Loss: 7.1513 | Val Loss: 7.6571 -> * Mejor val_loss: 7.6571 (mejora 0.0136 >= 0.005)
+  [G3_ml-1m_seed42] Ep 06 | Train Loss: 7.1504 | Val Loss: 7.6355 -> * Mejor val_loss: 7.6355 (mejora 0.0216 >= 0.005)
+  [G3_ml-1m_seed42] Ep 08 | Train Loss: 7.1520 | Val Loss: 7.6394 -> sin mejora sustancial (-0.0039 < 0.005) [paciencia 1/3]
+  [G3_ml-1m_seed42] Ep 10 | Train Loss: 7.1442 | Val Loss: 7.6559 -> sin mejora sustancial (-0.0204 < 0.005) [paciencia 2/3]
+  [G3_ml-1m_seed42] Ep 12 | Train Loss: 7.1446 | Val Loss: 7.6587 -> sin mejora sustancial (-0.0232 < 0.005) [paciencia 3/3]
+  Parada temprana activada en época 12. E* seleccionado = 6 (val_loss = 7.6355).
+[select] G3: E*=6 val_loss=7.6355 (30.7 min)
+
+--- Iniciando ajuste: G2 [ml-1m_seed42] (lr=0.001, dropout=0.1, L=100, policy=balanceado) ---
+  [G2_ml-1m_seed42] Ep 01 | Train Loss: 2.2917 | Val Loss: 2.0947 -> * Mejor val_loss: 2.0947 (mejora inf >= 0.005)
+  [G2_ml-1m_seed42] Ep 02 | Train Loss: 1.9667 | Val Loss: 2.0400 -> * Mejor val_loss: 2.0400 (mejora 0.0546 >= 0.005)
+  [G2_ml-1m_seed42] Ep 04 | Train Loss: 1.9031 | Val Loss: 2.0695 -> sin mejora sustancial (-0.0295 < 0.005) [paciencia 1/3]
+  [G2_ml-1m_seed42] Ep 06 | Train Loss: 1.8829 | Val Loss: 2.0952 -> sin mejora sustancial (-0.0551 < 0.005) [paciencia 2/3]
+  [G2_ml-1m_seed42] Ep 08 | Train Loss: 1.8696 | Val Loss: 2.1107 -> sin mejora sustancial (-0.0707 < 0.005) [paciencia 3/3]
+  Parada temprana activada en época 8. E* seleccionado = 2 (val_loss = 2.0400).
+[select] G2: E*=2 val_loss=2.0400 (41.0 min)
+[select] guardado C:\Users\goizu\OneDrive\Desktop\2do Cuatri\Tesis\03-two-stage\results\ml-1m\stage5\epoch_selection.json

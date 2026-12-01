@@ -1,0 +1,98 @@
+{
+  "variant": "G1",
+  "config_name": "ml-1m_seed42",
+  "lr": 0.001,
+  "dropout_rate": 0.1,
+  "max_len": 100,
+  "policy": "balanceado",
+  "seed": 42,
+  "duration_s": 4317.4910877000075,
+  "best_epoch": 8,
+  "best_val_loss": 2.000307437661597,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 2.2832362924137772,
+      "val_loss": 2.099247879049679,
+      "val_ndcg": null
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.964937917163073,
+      "val_loss": 2.0366827763229836,
+      "val_ndcg": null
+    },
+    {
+      "epoch": 3,
+      "train_loss": 1.9161784351228797,
+      "val_loss": null,
+      "val_ndcg": null
+    },
+    {
+      "epoch": 4,
+      "train_loss": 1.8999487221913673,
+      "val_loss": 2.0167729578135094,
+      "val_ndcg": null
+    },
+    {
+      "epoch": 5,
+      "train_loss": 1.8815216206857024,
+      "val_loss": null,
+      "val_ndcg": null
+    },
+    {
+      "epoch": 6,
+      "train_loss": 1.8641575036166935,
+      "val_loss": 2.010729247998042,
+      "val_ndcg": null
+    },
+    {
+      "epoch": 7,
+      "train_loss": 1.8535464897165626,
+      "val_loss": null,
+      "val_ndcg": null
+    },
+    {
+      "epoch": 8,
+      "train_loss": 1.843659178604869,
+      "val_loss": 2.000307437661597,
+      "val_ndcg": null
+    },
+    {
+      "epoch": 9,
+      "train_loss": 1.842332713398549,
+      "val_loss": null,
+      "val_ndcg": null
+    },
+    {
+      "epoch": 10,
+      "train_loss": 1.839252717726279,
+      "val_loss": 2.0220589357602905,
+      "val_ndcg": null
+    },
+    {
+      "epoch": 11,
+      "train_loss": 1.8343446817250746,
+      "val_loss": null,
+      "val_ndcg": null
+    },
+    {
+      "epoch": 12,
+      "train_loss": 1.8287776682130445,
+      "val_loss": 2.0338603495387146,
+      "val_ndcg": null
+    },
+    {
+      "epoch": 13,
+      "train_loss": 1.8276861097616783,
+      "val_loss": null,
+      "val_ndcg": null
+    },
+    {
+      "epoch": 14,
+      "train_loss": 1.82953629794838,
+      "val_loss": 2.0839153768819676,
+      "val_ndcg": null
+    }
+  ]
+}

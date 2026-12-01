@@ -1,0 +1,10 @@
+{
+  "dataset": "ml-1m",
+  "n_users": 6040,
+  "n_items": 3706,
+  "n_ratings": 1000209,
+  "balanced_target_total": 386775,
+  "embeddings_sha256_16": "7b8ed76bf746f3fb",
+  "embeddings_model": "all-MiniLM-L6-v2",
+  "embeddings_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+}

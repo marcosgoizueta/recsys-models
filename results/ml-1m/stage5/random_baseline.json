@@ -1,0 +1,8 @@
+{
+  "cold_recall@50_expected": 0.015701124611980546,
+  "tail@10_expected": 0.11440385794497503,
+  "cov@10_sim_mean": 1.0,
+  "cov@10_sim_std": 0.0,
+  "n_sim": 20,
+  "n_eval_users": 5969
+}

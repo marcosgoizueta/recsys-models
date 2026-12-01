@@ -1,0 +1,85 @@
+{
+  "ndcg@10": 0.11667979702190377,
+  "recall@10": 0.07882857676965757,
+  "recall@50": 0.25524464125703566,
+  "cold_recall@50": 0.08333333333333333,
+  "cov@10": 0.3224500809498111,
+  "tail@10": 8.376612497905847e-05,
+  "n_eval_users": 5969,
+  "epochs": 30,
+  "train_time_s": 476.56473569991067,
+  "seed": 44,
+  "model": "FP_Two-Tower_D2",
+  "meta": {
+    "dataset": "ml-1m",
+    "git_commit": "63d70d4+dirty",
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "cuda": "12.4",
+    "cudnn": 90100,
+    "torch": "2.6.0+cu124",
+    "numpy": "1.23.5",
+    "transformers": "4.57.6",
+    "sentence_transformers": "3.0.1",
+    "python": "3.11.9",
+    "quick": false,
+    "balanced_target_total": 386775,
+    "code_sha256_16": {
+      "scripts/run_stage5_dataset.py": "89285ec7235372d2",
+      "scripts/run_stage5_grid.py": "4a370d849ac89793",
+      "scripts/run_stage5_fase2c.py": "7d72f9dbb2528b46",
+      "scripts/run_stage5_save_recs.py": "58e83bcabee488a2",
+      "scripts/run_baselines_with_val_es.py": "af7ca1fe1ad371cb",
+      "scripts/run_stage5_sensitivity_30ep.py": "d6d99fb1c65aa1c9",
+      "src/recsys/datasets.py": "671192910c8f7182",
+      "src/recsys/stage5/models.py": "2f923e1bc773f0a9",
+      "src/recsys/stage5/tokenizer.py": "dc60f8ed3edc01c6",
+      "src/recsys/stage5/data_split.py": "c27222722d60fe68"
+    },
+    "two_tower_hparams": {
+      "embed_dim": 32,
+      "batch": 256,
+      "optimizer": "Adam",
+      "lr": 0.005,
+      "weight_decay": 1e-06,
+      "loss": "BCE",
+      "n_neg_per_pos": 4,
+      "relevance": "rating>=3.5",
+      "es": {
+        "patience": 3,
+        "min_delta": 0.005,
+        "max_epochs": 30,
+        "eval": "ep1 y pares"
+      }
+    },
+    "ranker_hparams": {
+      "embed_dim": 32,
+      "hidden": [
+        128,
+        64
+      ],
+      "dropout": 0.2,
+      "lr": 0.002,
+      "weight_decay": 1e-05,
+      "batch": 1024,
+      "epochs": 8,
+      "negatives": "2 uniformes + 2 duros del top-100",
+      "n_candidates": 50
+    },
+    "generative_fixed": {
+      "d_model": 128,
+      "d_ff": 1024,
+      "heads": 6,
+      "layers": "4+4",
+      "batch": 128,
+      "optimizer": "AdamW",
+      "weight_decay": 0.0001,
+      "precision": "bf16 autocast",
+      "max_tokens": 150,
+      "beam": 50
+    },
+    "embeddings_sha256_16": "7b8ed76bf746f3fb",
+    "preregistration_sha256_16": "74c06345dd48aa49",
+    "epoch_selection_sha256_16": "83786c832c9ebf18"
+  }
+}

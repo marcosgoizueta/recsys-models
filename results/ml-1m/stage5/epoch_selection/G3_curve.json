@@ -1,0 +1,86 @@
+{
+  "variant": "G3",
+  "config_name": "ml-1m_seed42",
+  "lr": 0.0005,
+  "dropout_rate": 0.2,
+  "max_len": 20,
+  "policy": "balanceado",
+  "seed": 42,
+  "duration_s": 1840.8290474000387,
+  "best_epoch": 6,
+  "best_val_loss": 7.635508326071838,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 7.482462995303686,
+      "val_loss": 7.760486936673889,
+      "val_ndcg": null
+    },
+    {
+      "epoch": 2,
+      "train_loss": 7.207840516151604,
+      "val_loss": 7.6707114976809025,
+      "val_ndcg": null
+    },
+    {
+      "epoch": 3,
+      "train_loss": 7.161587243836187,
+      "val_loss": null,
+      "val_ndcg": null
+    },
+    {
+      "epoch": 4,
+      "train_loss": 7.151344774054014,
+      "val_loss": 7.657139680577474,
+      "val_ndcg": null
+    },
+    {
+      "epoch": 5,
+      "train_loss": 7.1448278634490086,
+      "val_loss": null,
+      "val_ndcg": null
+    },
+    {
+      "epoch": 6,
+      "train_loss": 7.150427291361688,
+      "val_loss": 7.635508326071838,
+      "val_ndcg": null
+    },
+    {
+      "epoch": 7,
+      "train_loss": 7.149726100473119,
+      "val_loss": null,
+      "val_ndcg": null
+    },
+    {
+      "epoch": 8,
+      "train_loss": 7.15200916231476,
+      "val_loss": 7.6393824922101405,
+      "val_ndcg": null
+    },
+    {
+      "epoch": 9,
+      "train_loss": 7.147944238422436,
+      "val_loss": null,
+      "val_ndcg": null
+    },
+    {
+      "epoch": 10,
+      "train_loss": 7.144172807172847,
+      "val_loss": 7.65593320669527,
+      "val_ndcg": null
+    },
+    {
+      "epoch": 11,
+      "train_loss": 7.145939439125448,
+      "val_loss": null,
+      "val_ndcg": null
+    },
+    {
+      "epoch": 12,
+      "train_loss": 7.144589817278156,
+      "val_loss": 7.658696283730881,
+      "val_ndcg": null
+    }
+  ]
+}
