@@ -99,7 +99,7 @@ python scripts/run_multi_seed.py --seeds 42 43 44 45 46 47 48 49 50 51 --device 
 ## Etapa 4 — Retrieval Semántico y Análisis de Representaciones de Contenido
 
 > **Nota sobre scripts de ejecución**:
-> El script principal `scripts/run_stage4.py` unifica y reproduce de forma integral todas las corridas de la Etapa 4 para las 9 variantes arquitectónicas (A, B, C, C-cero, C2, D, D2, E, R) en ambos escenarios (`standard` y `cold_start`). Reproduce con exactitud binaria los resultados de referencia generados originalmente de forma aislada por `scripts/run_stage4_d2.py` para la variante D2.
+> El script principal `scripts/run_stage4.py` reproduce las corridas de la Etapa 4 para 8 de las 9 variantes arquitectónicas (A, B, C, C-cero, C2, D, E, R; C-cero es un control de inferencia de C, sin entrenamiento propio) en ambos escenarios (`standard` y `cold_start`). La variante D2 no forma parte de ese script: se ejecuta con `scripts/run_stage4_d2.py`, que escribe sus propios archivos `stage4_d2_*.csv` sin modificar los de las demás variantes (el notebook de Colab la corre en la sección 5.1). Los resultados de referencia de D2 (`results/gpu/stage4/stage4_d2_results_10seeds.csv`) provienen de ese script.
 
 ### Archivos de Referencia y Reproducibilidad
 

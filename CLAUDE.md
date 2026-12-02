@@ -78,7 +78,7 @@ Guardias en `.claude/settings.json`: están bloqueados `git push`, `git tag` y l
 
 **A. Split aleatorio 80/20 (`random_state=42`), Etapas 3 y 4.** Relevante = rating ≥ 3.5 en test. Evaluación **full-ranking**: top-10 por usuario sobre los ítems no vistos en train, con precision, recall y NDCG@10, cobertura, popularidad media y fracción de cola (cortes 0 y 1-5). La Etapa 4 agrega cortes de popularidad, recall de candidatos @50 y @200 y un escenario de **ítems en frío** (10% de ítems al azar, semilla 42, solo en test; 972 ítems).
 
-Guardia de regresión (la variante A debe reproducir la Etapa 3, semilla 42, GPU): retrieval solo con NDCG@10 = 0.190736 (precision 0.147754, recall 0.127539) y Two-Stage N=50 con NDCG@10 = 0.217769. En Colab el retrieval coincide pero Two-Stage puede diferir (opción `--guard warn`).
+Guardia de regresión (la variante A debe reproducir la Etapa 3, semilla 42, GPU): retrieval solo con NDCG@10 = 0.190736 (precision 0.147754, recall 0.127539) y Two-Stage N=50 con NDCG@10 = 0.217769. En Colab el retrieval coincide pero Two-Stage puede diferir (anotación sin verificar). `scripts/run_stage4.py` NO tiene opción `--guard`: la guardia es un `assert` estricto que solo se evalúa con la semilla 42 y sin `--quick`; el notebook de la Etapa 4 usa `--guard warn` solo si el script lo ofrece (verificado el 02/12/2026).
 
 **B. Split temporal por usuario, Etapa 5.** El primer 80% de las interacciones de cada usuario (ordenadas por timestamp con desempate aleatorio de semilla fija) es train_full, el último 20% es test, y la validación es el último 10% de train_full (train_core es el resto). Los cortes se mueven al borde de evento simultáneo más cercano (Opción C), con fallback; la separación estricta por timestamp está verificada con tests.
 
