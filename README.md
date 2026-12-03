@@ -142,7 +142,7 @@ Para garantizar la reproducibilidad entre entornos y permitir la auditoría de r
 
 ## Etapa 5 — Recuperación Generativa y Análisis Comparativo
 
-Este módulo implementa la arquitectura de recuperación generativa (tipo TIGER a escala reducida: RQ-VAE para cuantización residual de embeddings y Semantic IDs + decodificación restringida sobre modelo encoder-decoder tipo T5 entrenado desde cero) y su análisis comparativo frente a los baselines discriminativos de las Etapas 3 y 4.
+Este módulo implementa la arquitectura de recuperación generativa (tipo TIGER a escala reducida: cuantización residual por K-means de los embeddings para construir los Semantic IDs, sin entrenar el autoencoder RQ-VAE (ver desviación 6) + decodificación restringida sobre modelo encoder-decoder tipo T5 entrenado desde cero) y su análisis comparativo frente a los baselines discriminativos de las Etapas 3 y 4.
 
 ### Protocolo de Partición Temporal y Desempates
 - **Split temporal por usuario**: 80% entrenamiento (primer 80% de interacciones ordenadas cronológicamente), 20% test (último 20%).
@@ -173,11 +173,16 @@ Este módulo implementa la arquitectura de recuperación generativa (tipo TIGER 
 
 5. **Qué varía con la semilla en la corrida multi-semilla (verificado en `scripts/run_stage5_multi_seed.py`)**:
    - `create_temporal_split(seed=seed)` usa la semilla solo para la permutación de desempate de timestamps idénticos. Verificado (`results/stage5/seed_dependence_audit.json`): tamaño de train_full (80.621), usuarios de test (592) y NDCG@10 de popularidad (0.082052) son idénticos en las 10 semillas. Hipótesis no verificada: el ajuste de bordes (Opción C) hace que la pertenencia a train/test no cambie y la semilla solo reordene eventos simultáneos.
-   - El RQ-VAE de G1 y G1b se reinicializa por semilla (`init_from_kmeans(seed=seed)`) y G2 regenera sus IDs aleatorios por semilla. Verificado: los hashes SHA256 (16 hex) del mapa difieren en las 10 semillas; el de la semilla 42 (`ed2b07a119f750a4`) coincide con el de la Fase 2c. El mapa de Semantic IDs **no es fijo** entre semillas, de modo que la varianza de G1 incluye la variabilidad del tokenizador además de la del T5, y G1−G2 se compara con la misma lógica por semilla.
+   - El tokenizador de G1 y G1b (K-means residual y encoder aleatorio, ver desviación 6) se recalcula por semilla (`init_from_kmeans(seed=seed)`) y G2 regenera sus IDs aleatorios por semilla. Verificado: los hashes SHA256 (16 hex) del mapa difieren en las 10 semillas; el de la semilla 42 (`ed2b07a119f750a4`) coincide con el de la Fase 2c. El mapa de Semantic IDs **no es fijo** entre semillas, de modo que la varianza de G1 incluye la variabilidad del tokenizador además de la del T5, y G1−G2 se compara con la misma lógica por semilla.
    - Los hashes **no están** en `per_seed/*.json` (el orquestador los calcula pero no los guarda); quedan registrados en `results/stage5/seed_dependence_audit.json`, recalculados con el mismo código.
 
+6. **El RQ-VAE no se entrena** (desviación respecto de TIGER, documentada el 03/12/2026):
+   - Los codebooks se ajustan con K-means residual (3 niveles de 256) sobre los embeddings estandarizados de los ítems de train, sin ningún paso de gradiente. Los códigos se asignan con `RQVAE.quantize()`, que cuantiza `x + encoder(x)` con el encoder en sus pesos aleatorios iniciales.
+   - Medido en las 10 semillas de ml-latest-small (`scripts/audit_stage5_rqvae_encoder.py`, `results/audits/rqvae_encoder_check.json`): con y sin el encoder coinciden el primer código en el 96,7% de los ítems, los dos primeros en el 90,5% y los tres en el 79,6%; la coherencia semántica de los ítems que comparten prefijo es prácticamente igual (coseno MiniLM en los niveles 1/2/3: 0,612/0,699/0,766 con encoder y 0,611/0,699/0,766 sin él, contra 0,446 al azar). No se midió en ml-1m, y no se sabe si un RQ-VAE entrenado cambiaría el rendimiento de G1.
+   - `scripts/train_stage5_generative.py` sí entrena el autoencoder, pero es un diagnóstico temprano (escribe en `scratch/`) y no produjo ninguna cifra publicada.
+
 ### Modelos Evaluados
-1. **G1**: Recuperación generativa con Semantic IDs jerárquicos ($[c_1, c_2, c_3, d]$) generados por RQ-VAE sobre embeddings de texto `all-MiniLM-L6-v2`.
+1. **G1**: Recuperación generativa con Semantic IDs jerárquicos ($[c_1, c_2, c_3, d]$) generados por cuantización residual (K-means en 3 niveles, sin entrenar el RQ-VAE) sobre embeddings de texto `all-MiniLM-L6-v2`.
 2. **G2**: Control con identificadores aleatorios estructurados con la misma tupla ($[r_1, r_2, r_3, d]$).
 3. **G3**: Transformer secuencial con tokens atómicos ($[\text{item\_id}]$).
 4. **G1b**: Ablación exploratoria con Semantic IDs derivados de embeddings sin año en el título.
@@ -187,7 +192,7 @@ Este módulo implementa la arquitectura de recuperación generativa (tipo TIGER 
 
 Las siguientes afirmaciones se ofrecen como hipótesis de trabajo, no como conclusiones establecidas. Para elevarlas al estatus de conclusiones serían necesarios experimentos adicionales (ablaciones controladas, datasets más grandes, o análisis de representaciones internas).
 
-**H1 — La jerarquía del RQ-VAE guía la decodificación mejor que IDs aleatorios.**
+**H1 — La jerarquía de los códigos residuales guía la decodificación mejor que IDs aleatorios.**
 La comparación G1 vs G2 intenta aislar el efecto de la estructura jerárquica de los Semantic IDs: si G1 supera consistentemente a G2, sugeriría que la organización semántica (ítems similares comparten prefijos de código) facilita al modelo T5 aprender asociaciones útiles entre el historial del usuario y los códigos objetivo. Los resultados de 10 semillas muestran una diferencia media de +0.0106 NDCG@10 favorable a G1 (8 de 10 semillas positivas), pero con test de signo p=0.1094 y Wilcoxon p=0.0273, que no supera el umbral de Holm para las comparaciones primarias (umbral 0.05). La diferencia existe pero no alcanza el nivel de evidencia estadística exigido dado el número de semillas disponible. Una explicación alternativa igualmente plausible es que la ligera ventaja de G1 refleje ruido de entrenamiento o diferencias en la dificultad de los tokens (los IDs aleatorios de G2 no tienen estructura de prefijo, lo que podría hacer más difícil el aprendizaje sin que eso implique nada sobre la utilidad de la jerarquía semántica per se).
 
 **H2 — El token atómico (G3) es una representación más adecuada que los Semantic IDs (G1) para este dataset.**

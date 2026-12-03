@@ -1,0 +1,533 @@
+{
+  "dataset": "ml-latest-small",
+  "n_pairs": 20000,
+  "seeds": {
+    "42": {
+      "hash_mapa": "ed2b07a119f750a4",
+      "hash_coincide_con_publicado": true,
+      "norma_encoder_sobre_norma_x": 0.4168667197227478,
+      "coincidencia_por_prefijo": {
+        "1": 0.9670917317976141,
+        "2": 0.9039489921842863,
+        "3": 0.7981283422459893
+      },
+      "azar": {
+        "cos_minilm": 0.44553178548812866,
+        "jaccard_generos": 0.17364651154401156
+      },
+      "publicado": {
+        "1": {
+          "cos_minilm": 0.6111817955970764,
+          "jaccard_generos": 0.46728206890331886,
+          "items_en_grupos_de_2_o_mas": 8236
+        },
+        "2": {
+          "cos_minilm": 0.704983651638031,
+          "jaccard_generos": 0.6095528571428571,
+          "items_en_grupos_de_2_o_mas": 3524
+        },
+        "3": {
+          "cos_minilm": 0.7843273878097534,
+          "jaccard_generos": 0.7227863095238095,
+          "items_en_grupos_de_2_o_mas": 371
+        }
+      },
+      "sin_encoder": {
+        "1": {
+          "cos_minilm": 0.611810564994812,
+          "jaccard_generos": 0.4646488600288601,
+          "items_en_grupos_de_2_o_mas": 8236
+        },
+        "2": {
+          "cos_minilm": 0.7044077515602112,
+          "jaccard_generos": 0.6123312896825397,
+          "items_en_grupos_de_2_o_mas": 3502
+        },
+        "3": {
+          "cos_minilm": 0.7806603312492371,
+          "jaccard_generos": 0.7288630952380952,
+          "items_en_grupos_de_2_o_mas": 374
+        }
+      }
+    },
+    "43": {
+      "hash_mapa": "fb8fcf15104f1b25",
+      "hash_coincide_con_publicado": true,
+      "norma_encoder_sobre_norma_x": 0.41024720668792725,
+      "coincidencia_por_prefijo": {
+        "1": 0.9649321266968326,
+        "2": 0.9069313039901276,
+        "3": 0.7986425339366516
+      },
+      "azar": {
+        "cos_minilm": 0.44553178548812866,
+        "jaccard_generos": 0.17364651154401156
+      },
+      "publicado": {
+        "1": {
+          "cos_minilm": 0.6117047667503357,
+          "jaccard_generos": 0.471503869047619,
+          "items_en_grupos_de_2_o_mas": 8232
+        },
+        "2": {
+          "cos_minilm": 0.7083125710487366,
+          "jaccard_generos": 0.6140521428571429,
+          "items_en_grupos_de_2_o_mas": 3253
+        },
+        "3": {
+          "cos_minilm": 0.7787013053894043,
+          "jaccard_generos": 0.7196942857142856,
+          "items_en_grupos_de_2_o_mas": 393
+        }
+      },
+      "sin_encoder": {
+        "1": {
+          "cos_minilm": 0.6111260056495667,
+          "jaccard_generos": 0.4682333333333334,
+          "items_en_grupos_de_2_o_mas": 8232
+        },
+        "2": {
+          "cos_minilm": 0.7082132697105408,
+          "jaccard_generos": 0.6109840277777777,
+          "items_en_grupos_de_2_o_mas": 3258
+        },
+        "3": {
+          "cos_minilm": 0.7764618396759033,
+          "jaccard_generos": 0.7405983333333334,
+          "items_en_grupos_de_2_o_mas": 424
+        }
+      }
+    },
+    "44": {
+      "hash_mapa": "f8585c505e7f0b2b",
+      "hash_coincide_con_publicado": true,
+      "norma_encoder_sobre_norma_x": 0.41596293449401855,
+      "coincidencia_por_prefijo": {
+        "1": 0.9658576717400247,
+        "2": 0.9089880707527767,
+        "3": 0.8145824763471823
+      },
+      "azar": {
+        "cos_minilm": 0.44553178548812866,
+        "jaccard_generos": 0.17364651154401156
+      },
+      "publicado": {
+        "1": {
+          "cos_minilm": 0.6130414605140686,
+          "jaccard_generos": 0.4720755952380952,
+          "items_en_grupos_de_2_o_mas": 8236
+        },
+        "2": {
+          "cos_minilm": 0.6995375156402588,
+          "jaccard_generos": 0.6125923809523809,
+          "items_en_grupos_de_2_o_mas": 3477
+        },
+        "3": {
+          "cos_minilm": 0.7851887941360474,
+          "jaccard_generos": 0.7640510714285714,
+          "items_en_grupos_de_2_o_mas": 359
+        }
+      },
+      "sin_encoder": {
+        "1": {
+          "cos_minilm": 0.6106762886047363,
+          "jaccard_generos": 0.4684792478354979,
+          "items_en_grupos_de_2_o_mas": 8236
+        },
+        "2": {
+          "cos_minilm": 0.6995866298675537,
+          "jaccard_generos": 0.6201117658730158,
+          "items_en_grupos_de_2_o_mas": 3503
+        },
+        "3": {
+          "cos_minilm": 0.7808056473731995,
+          "jaccard_generos": 0.764545,
+          "items_en_grupos_de_2_o_mas": 373
+        }
+      }
+    },
+    "45": {
+      "hash_mapa": "499d34d8660e969e",
+      "hash_coincide_con_publicado": true,
+      "norma_encoder_sobre_norma_x": 0.4025680422782898,
+      "coincidencia_por_prefijo": {
+        "1": 0.9717194570135747,
+        "2": 0.9060057589469355,
+        "3": 0.7984368572603867
+      },
+      "azar": {
+        "cos_minilm": 0.44553178548812866,
+        "jaccard_generos": 0.17364651154401156
+      },
+      "publicado": {
+        "1": {
+          "cos_minilm": 0.6133784651756287,
+          "jaccard_generos": 0.47393790584415585,
+          "items_en_grupos_de_2_o_mas": 8234
+        },
+        "2": {
+          "cos_minilm": 0.7029593586921692,
+          "jaccard_generos": 0.6123381547619048,
+          "items_en_grupos_de_2_o_mas": 3358
+        },
+        "3": {
+          "cos_minilm": 0.7713608145713806,
+          "jaccard_generos": 0.7188816666666668,
+          "items_en_grupos_de_2_o_mas": 323
+        }
+      },
+      "sin_encoder": {
+        "1": {
+          "cos_minilm": 0.6109937429428101,
+          "jaccard_generos": 0.47155410714285717,
+          "items_en_grupos_de_2_o_mas": 8234
+        },
+        "2": {
+          "cos_minilm": 0.7036024928092957,
+          "jaccard_generos": 0.6109920238095239,
+          "items_en_grupos_de_2_o_mas": 3347
+        },
+        "3": {
+          "cos_minilm": 0.7726938724517822,
+          "jaccard_generos": 0.7179760119047619,
+          "items_en_grupos_de_2_o_mas": 346
+        }
+      }
+    },
+    "46": {
+      "hash_mapa": "d29084e4dbb1d4b0",
+      "hash_coincide_con_publicado": true,
+      "norma_encoder_sobre_norma_x": 0.41772621870040894,
+      "coincidencia_por_prefijo": {
+        "1": 0.9713081036610448,
+        "2": 0.9142328259975319,
+        "3": 0.7981283422459893
+      },
+      "azar": {
+        "cos_minilm": 0.44553178548812866,
+        "jaccard_generos": 0.17364651154401156
+      },
+      "publicado": {
+        "1": {
+          "cos_minilm": 0.6114156246185303,
+          "jaccard_generos": 0.48172783910533906,
+          "items_en_grupos_de_2_o_mas": 8234
+        },
+        "2": {
+          "cos_minilm": 0.7018182277679443,
+          "jaccard_generos": 0.6123202795815297,
+          "items_en_grupos_de_2_o_mas": 3638
+        },
+        "3": {
+          "cos_minilm": 0.7581271529197693,
+          "jaccard_generos": 0.7019270833333333,
+          "items_en_grupos_de_2_o_mas": 464
+        }
+      },
+      "sin_encoder": {
+        "1": {
+          "cos_minilm": 0.6098562479019165,
+          "jaccard_generos": 0.479264034992785,
+          "items_en_grupos_de_2_o_mas": 8234
+        },
+        "2": {
+          "cos_minilm": 0.7017170190811157,
+          "jaccard_generos": 0.6120745292207793,
+          "items_en_grupos_de_2_o_mas": 3665
+        },
+        "3": {
+          "cos_minilm": 0.7593833208084106,
+          "jaccard_generos": 0.7156027976190475,
+          "items_en_grupos_de_2_o_mas": 473
+        }
+      }
+    },
+    "47": {
+      "hash_mapa": "ed4824fe70799d25",
+      "hash_coincide_con_publicado": true,
+      "norma_encoder_sobre_norma_x": 0.4180159568786621,
+      "coincidencia_por_prefijo": {
+        "1": 0.9638009049773756,
+        "2": 0.904566022213081,
+        "3": 0.7768408062525709
+      },
+      "azar": {
+        "cos_minilm": 0.44553178548812866,
+        "jaccard_generos": 0.17364651154401156
+      },
+      "publicado": {
+        "1": {
+          "cos_minilm": 0.6107203960418701,
+          "jaccard_generos": 0.4630492207792207,
+          "items_en_grupos_de_2_o_mas": 8230
+        },
+        "2": {
+          "cos_minilm": 0.7013391852378845,
+          "jaccard_generos": 0.6192054365079365,
+          "items_en_grupos_de_2_o_mas": 3474
+        },
+        "3": {
+          "cos_minilm": 0.7528228759765625,
+          "jaccard_generos": 0.7483564285714286,
+          "items_en_grupos_de_2_o_mas": 492
+        }
+      },
+      "sin_encoder": {
+        "1": {
+          "cos_minilm": 0.6114762425422668,
+          "jaccard_generos": 0.4662389718614719,
+          "items_en_grupos_de_2_o_mas": 8230
+        },
+        "2": {
+          "cos_minilm": 0.7022979259490967,
+          "jaccard_generos": 0.6226993253968254,
+          "items_en_grupos_de_2_o_mas": 3465
+        },
+        "3": {
+          "cos_minilm": 0.7620450258255005,
+          "jaccard_generos": 0.7560273214285714,
+          "items_en_grupos_de_2_o_mas": 499
+        }
+      }
+    },
+    "48": {
+      "hash_mapa": "7b73ddfc89cf9350",
+      "hash_coincide_con_publicado": true,
+      "norma_encoder_sobre_norma_x": 0.4099692106246948,
+      "coincidencia_por_prefijo": {
+        "1": 0.9631838749485808,
+        "2": 0.9001439736733854,
+        "3": 0.7880501851090086
+      },
+      "azar": {
+        "cos_minilm": 0.44553178548812866,
+        "jaccard_generos": 0.17364651154401156
+      },
+      "publicado": {
+        "1": {
+          "cos_minilm": 0.612196147441864,
+          "jaccard_generos": 0.48046847582972585,
+          "items_en_grupos_de_2_o_mas": 8233
+        },
+        "2": {
+          "cos_minilm": 0.6871650218963623,
+          "jaccard_generos": 0.6093004888167387,
+          "items_en_grupos_de_2_o_mas": 4554
+        },
+        "3": {
+          "cos_minilm": 0.7399441003799438,
+          "jaccard_generos": 0.7142028571428571,
+          "items_en_grupos_de_2_o_mas": 644
+        }
+      },
+      "sin_encoder": {
+        "1": {
+          "cos_minilm": 0.610512912273407,
+          "jaccard_generos": 0.4827333369408369,
+          "items_en_grupos_de_2_o_mas": 8233
+        },
+        "2": {
+          "cos_minilm": 0.6883493065834045,
+          "jaccard_generos": 0.609768281024531,
+          "items_en_grupos_de_2_o_mas": 4554
+        },
+        "3": {
+          "cos_minilm": 0.7373005747795105,
+          "jaccard_generos": 0.7016828787878788,
+          "items_en_grupos_de_2_o_mas": 698
+        }
+      }
+    },
+    "49": {
+      "hash_mapa": "507c7e9357a8e110",
+      "hash_coincide_con_publicado": true,
+      "norma_encoder_sobre_norma_x": 0.4146914482116699,
+      "coincidencia_por_prefijo": {
+        "1": 0.9669888934594817,
+        "2": 0.9035376388317565,
+        "3": 0.7891814068284656
+      },
+      "azar": {
+        "cos_minilm": 0.44553178548812866,
+        "jaccard_generos": 0.17364651154401156
+      },
+      "publicado": {
+        "1": {
+          "cos_minilm": 0.6130319237709045,
+          "jaccard_generos": 0.47067876082251076,
+          "items_en_grupos_de_2_o_mas": 8231
+        },
+        "2": {
+          "cos_minilm": 0.7043260931968689,
+          "jaccard_generos": 0.6181004166666667,
+          "items_en_grupos_de_2_o_mas": 3379
+        },
+        "3": {
+          "cos_minilm": 0.7671191096305847,
+          "jaccard_generos": 0.727842857142857,
+          "items_en_grupos_de_2_o_mas": 399
+        }
+      },
+      "sin_encoder": {
+        "1": {
+          "cos_minilm": 0.6120147109031677,
+          "jaccard_generos": 0.47153411255411254,
+          "items_en_grupos_de_2_o_mas": 8231
+        },
+        "2": {
+          "cos_minilm": 0.7041307091712952,
+          "jaccard_generos": 0.6200879761904762,
+          "items_en_grupos_de_2_o_mas": 3367
+        },
+        "3": {
+          "cos_minilm": 0.7707955241203308,
+          "jaccard_generos": 0.7326945238095237,
+          "items_en_grupos_de_2_o_mas": 448
+        }
+      }
+    },
+    "50": {
+      "hash_mapa": "4ea3e34a6be88373",
+      "hash_coincide_con_publicado": true,
+      "norma_encoder_sobre_norma_x": 0.415099173784256,
+      "coincidencia_por_prefijo": {
+        "1": 0.969765528589058,
+        "2": 0.8917112299465241,
+        "3": 0.8016248457424928
+      },
+      "azar": {
+        "cos_minilm": 0.44553178548812866,
+        "jaccard_generos": 0.17364651154401156
+      },
+      "publicado": {
+        "1": {
+          "cos_minilm": 0.612566351890564,
+          "jaccard_generos": 0.46552436868686875,
+          "items_en_grupos_de_2_o_mas": 8231
+        },
+        "2": {
+          "cos_minilm": 0.6768380999565125,
+          "jaccard_generos": 0.6150953354978356,
+          "items_en_grupos_de_2_o_mas": 5202
+        },
+        "3": {
+          "cos_minilm": 0.7466623783111572,
+          "jaccard_generos": 0.7387710119047619,
+          "items_en_grupos_de_2_o_mas": 711
+        }
+      },
+      "sin_encoder": {
+        "1": {
+          "cos_minilm": 0.6114630699157715,
+          "jaccard_generos": 0.4744006583694083,
+          "items_en_grupos_de_2_o_mas": 8231
+        },
+        "2": {
+          "cos_minilm": 0.6750531792640686,
+          "jaccard_generos": 0.6126459307359308,
+          "items_en_grupos_de_2_o_mas": 5227
+        },
+        "3": {
+          "cos_minilm": 0.7462229132652283,
+          "jaccard_generos": 0.7449807142857142,
+          "items_en_grupos_de_2_o_mas": 716
+        }
+      }
+    },
+    "51": {
+      "hash_mapa": "1b9af684bbd2c722",
+      "hash_coincide_con_publicado": true,
+      "norma_encoder_sobre_norma_x": 0.4117712676525116,
+      "coincidencia_por_prefijo": {
+        "1": 0.9677087618264089,
+        "2": 0.90703414232826,
+        "3": 0.793089263677499
+      },
+      "azar": {
+        "cos_minilm": 0.44553178548812866,
+        "jaccard_generos": 0.17364651154401156
+      },
+      "publicado": {
+        "1": {
+          "cos_minilm": 0.6114947199821472,
+          "jaccard_generos": 0.4671863888888889,
+          "items_en_grupos_de_2_o_mas": 8232
+        },
+        "2": {
+          "cos_minilm": 0.7025730013847351,
+          "jaccard_generos": 0.613218373015873,
+          "items_en_grupos_de_2_o_mas": 3515
+        },
+        "3": {
+          "cos_minilm": 0.7760462760925293,
+          "jaccard_generos": 0.7120058333333332,
+          "items_en_grupos_de_2_o_mas": 358
+        }
+      },
+      "sin_encoder": {
+        "1": {
+          "cos_minilm": 0.6108788847923279,
+          "jaccard_generos": 0.4623089574314575,
+          "items_en_grupos_de_2_o_mas": 8232
+        },
+        "2": {
+          "cos_minilm": 0.7021909356117249,
+          "jaccard_generos": 0.6080647619047619,
+          "items_en_grupos_de_2_o_mas": 3471
+        },
+        "3": {
+          "cos_minilm": 0.7777073979377747,
+          "jaccard_generos": 0.7351989285714285,
+          "items_en_grupos_de_2_o_mas": 331
+        }
+      }
+    }
+  },
+  "resumen": {
+    "hashes_coinciden": true,
+    "norma_encoder_sobre_norma_x": 0.41329181790351865,
+    "coincidencia_por_prefijo": {
+      "1": 0.9672357054709995,
+      "2": 0.9047099958864665,
+      "3": 0.7956705059646236
+    },
+    "azar": {
+      "cos_minilm": 0.44553178548812866,
+      "jaccard_generos": 0.17364651154401156
+    },
+    "publicado": {
+      "1": {
+        "cos_minilm": 0.6120731651782989,
+        "jaccard_generos": 0.47134344931457434,
+        "items_en_grupos_de_2_o_mas": 8232.9
+      },
+      "2": {
+        "cos_minilm": 0.6989852726459503,
+        "jaccard_generos": 0.6135775865800867,
+        "items_en_grupos_de_2_o_mas": 3737.4
+      },
+      "3": {
+        "cos_minilm": 0.7660300195217132,
+        "jaccard_generos": 0.7268519404761904,
+        "items_en_grupos_de_2_o_mas": 451.4
+      }
+    },
+    "sin_encoder": {
+      "1": {
+        "cos_minilm": 0.6110808670520782,
+        "jaccard_generos": 0.47093956204906207,
+        "items_en_grupos_de_2_o_mas": 8232.9
+      },
+      "2": {
+        "cos_minilm": 0.6989549219608306,
+        "jaccard_generos": 0.6139759911616162,
+        "items_en_grupos_de_2_o_mas": 3735.9
+      },
+      "3": {
+        "cos_minilm": 0.7664076447486877,
+        "jaccard_generos": 0.7338169604978354,
+        "items_en_grupos_de_2_o_mas": 468.2
+      }
+    }
+  }
+}
